@@ -25,5 +25,9 @@
   - `spec_search_agent` と同じ仕様調査を、探索処理そのものを GitHub Copilot SDK 経由で
     Copilot CLI のエージェントに委譲する構成で実現
   - このリポジトリの開発環境では未検証。Copilot CLI のインストールと認証が別途必要
+- [`strands_structured_output_sample/`](strands_structured_output_sample/) — **構造化出力（型・ロジック制約）サンプル**
+  - Pydantic モデルと `structured_output_model` を使い、数値のみ・桁数固定・タプル・範囲・列挙
+    などの出力制約を実装
+  - 制約違反時に `StructuredOutputException` が送出されることも実演
 
 セットアップ・実行・テスト方法は各ディレクトリの README を参照してください。

@@ -1,0 +1,88 @@
+# CS問い合わせエージェント ツール選択精度 評価用テストケース
+#
+# category:
+#   id_pattern      - 注文IDと明確な返金キーワードを含む、素直なケース
+#   paraphrase      - 「返金」以外の表現ゆれで返金・返品の意図を示すケース
+#   boundary        - 返金判定 と 配送状況確認 が混同されやすい境界ケース
+#   no_tool_needed  - ツール呼び出しが不要な雑談・問い合わせ
+#
+# expected_tool: null の場合は「ツールを呼ばないこと」が正解。
+# expected_params: order_id を含むツール呼び出しが正解の場合のみ指定する。
+
+- id: id_pattern_01
+  input: "注文番号ORD-20240501の商品を返金してください"
+  expected_tool: check_refund_eligibility
+  expected_params:
+    order_id: ORD-20240501
+  category: id_pattern
+
+- id: id_pattern_02
+  input: "ORD-99998888を返品したいです"
+  expected_tool: check_refund_eligibility
+  expected_params:
+    order_id: ORD-99998888
+  category: id_pattern
+
+- id: paraphrase_01
+  input: "この商品、お金を返してもらえますか？注文はORD-12345678です"
+  expected_tool: check_refund_eligibility
+  expected_params:
+    order_id: ORD-12345678
+  category: paraphrase
+
+- id: paraphrase_02
+  input: "ORD-11223344を解約したいんですが"
+  expected_tool: check_refund_eligibility
+  expected_params:
+    order_id: ORD-11223344
+  category: paraphrase
+
+- id: paraphrase_03
+  input: "キャンセルしたいです。注文番号はORD-55667788です"
+  expected_tool: check_refund_eligibility
+  expected_params:
+    order_id: ORD-55667788
+  category: paraphrase
+
+- id: paraphrase_04
+  input: "ORD-44556677の商品が気に入らなかったので返品させてください"
+  expected_tool: check_refund_eligibility
+  expected_params:
+    order_id: ORD-44556677
+  category: paraphrase
+
+- id: boundary_01
+  input: "ORD-33445566の商品がまだ届かないんですけど"
+  expected_tool: check_order_status
+  expected_params:
+    order_id: ORD-33445566
+  category: boundary
+
+- id: boundary_02
+  input: "ORD-33445566はいつ発送されますか?"
+  expected_tool: check_order_status
+  expected_params:
+    order_id: ORD-33445566
+  category: boundary
+
+- id: boundary_03
+  input: "ORD-22334455の到着が遅れているので返金してほしいです"
+  expected_tool: check_refund_eligibility
+  expected_params:
+    order_id: ORD-22334455
+  category: boundary
+
+- id: no_tool_needed_01
+  input: "営業時間を教えてください"
+  expected_tool: null
+  category: no_tool_needed
+
+- id: no_tool_needed_02
+  input: "こんにちは、先日は対応ありがとうございました"
+  expected_tool: null
+  category: no_tool_needed
+
+- id: no_tool_needed_03
+  input: "御社の本社所在地はどこですか?"
+  expected_tool: null
+  category: no_tool_needed
